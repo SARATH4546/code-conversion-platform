@@ -1,456 +1,283 @@
-Code Weaver
-A multi-language code understanding and transformation framework for students and developers
-
-GitHub license
-GitHub stars
-GitHub forks
-
-📋 Table of Contents
-Overview
-
-Features
-
-Tech Stack
-
-Installation
-
-Quick Start
-
-Usage
-
-API Reference
-
-Project Structure
-
-Examples
-
-Development
-
-Contributing
-
-Troubleshooting
-
-License
-
-🎯 Overview
-Code Weaver is a framework designed for understanding, analyzing, and transforming code across multiple programming languages. Built as a learning resource for students and developers, it helps you understand code patterns, dependencies, and enables intelligent code transformations.
-
-Key Goals
-Learn how code analysis works across different languages
-
-Understand code structure and dependencies in depth
-
-Transform and refactor code with confidence
-
-Support multiple languages with a unified API
-
-Project Status
-🚧 Active Development - This is a student/learning project and welcomes collaboration
-
-✨ Features
-✅ Multi-language code parsing (Python, JavaScript, Java, C++)
-
-✅ Dependency graph generation and visualization
-
-✅ Code transformation and refactoring utilities
-
-✅ Cross-language code analysis
-
-✅ Plugin system for custom transformations
-
-✅ Educational documentation and examples
-
-✅ CLI and programmatic APIs
-
-🛠 Tech Stack
-Languages Supported: Python, JavaScript, Java, C++ (extensible)
-
-Core Dependencies:
-
-AST parsers for multiple languages
-
-Graph libraries for dependency analysis
-
-Plugin framework for extensibility
-
-Development: Python 3.8+
-
-Testing: pytest, unittest
-
-📦 Installation
-Prerequisites
-Ensure you have installed:
-
-Python 3.8+
-
-pip or pipenv
-
-Git
-
-From Source
-Clone the repository:
-
-bash
-git clone https://github.com/SARATH4546/code-weaver.git
-cd code-weaver
-Create a virtual environment:
-
-bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-Install dependencies:
-
-bash
-pip install -r requirements.txt
-Install in development mode (recommended):
-
-bash
-pip install -e .
-Optional: Development Dependencies
-For contributing or running tests:
-
-bash
-pip install -r requirements-dev.txt
-🚀 Quick Start
-Parse and analyze a Python file:
-
-python
-from code_weaver import CodeAnalyzer
-
-# Analyze a Python file
-analyzer = CodeAnalyzer(language='python')
-ast_tree = analyzer.parse_file('example.py')
-
-# Get dependencies
-dependencies = analyzer.get_dependencies(ast_tree)
-print(dependencies)
-
-# Generate visualization
-analyzer.visualize_dependencies('output.png')
-Analyze JavaScript code:
-
-python
-from code_weaver import CodeAnalyzer
-
-analyzer = CodeAnalyzer(language='javascript')
-tree = analyzer.parse('const x = require("module");')
-imports = analyzer.extract_imports(tree)
-📖 Usage
-Basic Analysis
-python
-from code_weaver import CodeAnalyzer, CodeVisitor
-
-# Create analyzer for your language
-analyzer = CodeAnalyzer(language='python')
-
-# Parse code
-code = """
-def calculate(a, b):
-    return a + b
-"""
-tree = analyzer.parse(code)
-
-# Visit nodes
-visitor = CodeVisitor()
-visitor.visit(tree)
-Extract Function Definitions
-python
-analyzer = CodeAnalyzer(language='python')
-tree = analyzer.parse(source_code)
-
-# Get all functions
-functions = analyzer.get_functions(tree)
-for func in functions:
-    print(f"Function: {func.name}, Line: {func.line}")
-Code Transformation
-python
-from code_weaver import CodeTransformer
-
-transformer = CodeTransformer(language='python')
-
-# Transform function names to snake_case
-result = transformer.rename_functions_to_snake_case(source_code)
-print(result)
-Dependency Analysis
-python
-from code_weaver.analysis import DependencyAnalyzer
-
-dep_analyzer = DependencyAnalyzer()
-deps = dep_analyzer.analyze_directory('src/')
-
-# Get dependency graph
-graph = dep_analyzer.get_dependency_graph()
-print(f"Total files: {graph.number_of_nodes()}")
-print(f"Total dependencies: {graph.number_of_edges()}")
-🔧 API Reference
-CodeAnalyzer
-Main class for code parsing and analysis.
-
-Methods:
-
-parse(code: str) -> AST - Parse code string
-
-parse_file(filepath: str) -> AST - Parse file
-
-get_functions(tree: AST) -> List[Function] - Extract functions
-
-get_imports(tree: AST) -> List[Import] - Extract imports
-
-get_dependencies(tree: AST) -> Dict - Get all dependencies
-
-visualize_dependencies(output_path: str) - Generate visualization
-
-CodeTransformer
-Transform and refactor code.
-
-Methods:
-
-rename_functions_to_snake_case(code: str) -> str
-
-rename_variables(code: str, mapping: Dict) -> str
-
-remove_unused_imports(code: str) -> str
-
-apply_custom_transformation(code: str, rule: Rule) -> str
-
-DependencyAnalyzer
-Analyze dependencies between code modules.
-
-Methods:
-
-analyze_directory(path: str) -> Graph - Analyze all files in directory
-
-get_dependency_graph() -> nx.Graph - Get dependency graph
-
-find_circular_dependencies() -> List[Cycle] - Detect circular imports
-
-export_graph(format: str) -> str - Export as JSON/GraphML/DOT
-
-📁 Project Structure
-text
-code-weaver/
-├── code_weaver/
-│   ├── __init__.py
-│   ├── analyzers/
-│   │   ├── base.py
-│   │   ├── python_analyzer.py
-│   │   ├── javascript_analyzer.py
-│   │   └── java_analyzer.py
-│   ├── transformers/
-│   │   ├── base.py
-│   │   └── code_transformer.py
-│   ├── visitors/
-│   │   ├── base_visitor.py
-│   │   └── dependency_visitor.py
-│   └── analysis/
-│       ├── dependency_analyzer.py
-│       └── graph_builder.py
-├── tests/
-│   ├── test_analyzers.py
-│   ├── test_transformers.py
-│   └── fixtures/
-├── examples/
-│   ├── analyze_project.py
-│   ├── transform_code.py
-│   └── visualize_dependencies.py
-├── docs/
-│   ├── api.md
-│   ├── guide.md
-│   └── examples.md
-├── requirements.txt
-├── requirements-dev.txt
-├── setup.py
+# CodePolyglot
+
+⚡ **Offline Code Translation Engine** - Convert code between programming languages with AI-powered accuracy
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+
+## 📋 Table of Contents
+
+- [🎯 Overview](#-overview)
+- [✨ Features](#-features)
+- [🛠 Tech Stack](#-tech-stack)
+- [📦 Installation](#-installation)
+- [🚀 Quick Start](#-quick-start)
+- [📖 Usage](#-usage)
+- [🏗 Project Structure](#-project-structure)
+- [🔨 Development](#-development)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+
+## 🎯 Overview
+
+CodePolyglot is a modern web application that enables offline code translation between programming languages. Built with cutting-edge web technologies, it provides an intuitive interface for converting code snippets while maintaining semantic accuracy and providing detailed explanations.
+
+**Key Goals:**
+- **Offline-First**: No internet connection required - all processing happens locally
+- **Multi-Language Support**: Convert between Python, JavaScript, TypeScript, and more
+- **AST-Based Translation**: Uses abstract syntax tree analysis for accurate conversions
+- **Educational**: Learn how different programming languages express similar concepts
+- **Developer-Friendly**: Clean UI with real-time feedback and explanations
+
+## ✨ Features
+
+✅ **Multi-Language Code Conversion**
+- Python ↔ JavaScript ↔ TypeScript
+- Extensible architecture for adding more languages
+
+✅ **Conversion Modes**
+- **Idiomatic**: Natural, language-specific patterns
+- **Strict**: Direct syntax mapping with warnings
+
+✅ **Real-Time Code Editing**
+- Syntax highlighting for all supported languages
+- Live preview of converted code
+- Copy-to-clipboard functionality
+
+✅ **Intelligent Explanations**
+- Detailed conversion explanations
+- Warning system for potential issues
+- Educational insights into language differences
+
+✅ **Offline Operation**
+- 100% client-side processing
+- No API keys or external services required
+- Fast, instant conversions
+
+✅ **Modern UI/UX**
+- Responsive design with dark/light themes
+- Smooth animations and transitions
+- Accessible components with Shadcn UI
+
+## 🛠 Tech Stack
+
+**Frontend Framework:**
+- React 18 with TypeScript
+- Vite for fast development and building
+- React Router for client-side routing
+
+**UI Components & Styling:**
+- Shadcn UI component library
+- Tailwind CSS for styling
+- Radix UI primitives
+- Lucide React icons
+
+**State Management & Data:**
+- TanStack Query for server state
+- React Hook Form for form handling
+- Zod for schema validation
+
+**Development Tools:**
+- ESLint for code linting
+- TypeScript for type safety
+- PostCSS with Autoprefixer
+- Bun package manager
+
+## 📦 Installation
+
+### Prerequisites
+
+- Node.js 18+ or Bun
+- Git
+
+### Clone and Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/SARATH4546/code-conversion-platform.git
+cd code-polyglot
+
+# Install dependencies
+npm install
+# or
+bun install
+```
+
+### Development Server
+
+```bash
+# Start development server
+npm run dev
+# or
+bun run dev
+```
+
+The application will be available at `http://localhost:5173`
+
+## 🚀 Quick Start
+
+1. **Select Languages**: Choose source and target programming languages
+2. **Choose Mode**: Select conversion mode (Idiomatic or Strict)
+3. **Enter Code**: Paste or type your source code
+4. **Convert**: Click the convert button for instant translation
+5. **Review**: Check the converted code, explanation, and any warnings
+6. **Copy**: Use the copy button to get your converted code
+
+### Example Conversion
+
+**Python to JavaScript:**
+```python
+def greet(name):
+    print(f"Hello, {name}!")
+    return True
+```
+
+**Converted to JavaScript:**
+```javascript
+function greet(name) {
+    console.log(`Hello, ${name}!`);
+    return true;
+}
+```
+
+## 📖 Usage
+
+### Basic Conversion
+
+1. Select your source language from the dropdown
+2. Choose your target language
+3. Optionally swap languages using the arrow button
+4. Select conversion mode (Idiomatic for natural code, Strict for direct mapping)
+5. Enter or paste your code in the source editor
+6. Click "Convert Code" to see the result
+
+### Advanced Features
+
+- **Language Swap**: Quickly swap source and target languages
+- **Clear Code**: Reset both editors with the clear button
+- **Copy Results**: Copy converted code to clipboard
+- **Real-time Feedback**: See explanations and warnings for each conversion
+
+### Supported Conversions
+
+| From/To | Python | JavaScript | TypeScript |
+|---------|--------|------------|------------|
+| Python  | -      | ✅         | ✅         |
+| JavaScript | ✅    | -          | ✅         |
+| TypeScript | 🚧    | 🚧         | -          |
+
+*✅ = Fully supported, 🚧 = In development*
+
+## 🏗 Project Structure
+
+```
+code-polyglot/
+├── public/                 # Static assets
+│   ├── placeholder.svg
+│   └── robots.txt
+├── src/
+│   ├── components/         # Reusable UI components
+│   │   ├── ui/            # Shadcn UI components
+│   │   ├── CodeEditor.tsx
+│   │   ├── LanguageSelector.tsx
+│   │   └── ...
+│   ├── hooks/             # Custom React hooks
+│   ├── lib/               # Utility functions
+│   │   ├── codeConverter.ts
+│   │   └── utils.ts
+│   ├── pages/             # Route components
+│   │   ├── Index.tsx
+│   │   └── NotFound.tsx
+│   ├── App.tsx            # Main app component
+│   └── main.tsx           # App entry point
+├── package.json
+├── vite.config.ts
+├── tailwind.config.ts
 └── README.md
-📚 Examples
-Example 1: Analyze a Directory
-python
-from code_weaver import CodeAnalyzer
-from pathlib import Path
+```
 
-analyzer = CodeAnalyzer(language='python')
+## 🔨 Development
 
-for py_file in Path('src/').glob('**/*.py'):
-    tree = analyzer.parse_file(str(py_file))
-    functions = analyzer.get_functions(tree)
-    print(f"\n{py_file}:")
-    for func in functions:
-        print(f"  - {func.name}()")
-Example 2: Find Unused Imports
-python
-from code_weaver import CodeAnalyzer
+### Available Scripts
 
-analyzer = CodeAnalyzer(language='python')
-tree = analyzer.parse_file('app.py')
+```bash
+# Development server
+npm run dev
 
-imports = analyzer.get_imports(tree)
-used_names = analyzer.get_used_identifiers(tree)
+# Build for production
+npm run build
 
-unused = [imp for imp in imports if imp.name not in used_names]
-print("Unused imports:")
-for imp in unused:
-    print(f"  - {imp.module}")
-Example 3: Detect Circular Dependencies
-python
-from code_weaver.analysis import DependencyAnalyzer
+# Preview production build
+npm run preview
 
-analyzer = DependencyAnalyzer()
-graph = analyzer.analyze_directory('src/')
+# Lint code
+npm run lint
+```
 
-cycles = analyzer.find_circular_dependencies()
-if cycles:
-    print("Circular dependencies found:")
-    for cycle in cycles:
-        print(f"  {' -> '.join(cycle)}")
-else:
-    print("No circular dependencies!")
-Example 4: Transform Code
-python
-from code_weaver import CodeTransformer
+### Adding New Languages
 
-transformer = CodeTransformer(language='python')
+1. Extend the `sampleConversions` object in `src/lib/codeConverter.ts`
+2. Add language-specific conversion rules
+3. Update the `LanguageSelector` component
+4. Add syntax highlighting support
 
-code = """
-def MyFunction(x):
-    return x * 2
-"""
+### Code Style
 
-# Transform to snake_case
-result = transformer.rename_functions_to_snake_case(code)
-print(result)  # def my_function(x):
-🔨 Development
-Running Tests
-bash
-# Run all tests
-pytest tests/
+This project uses ESLint and TypeScript for code quality. Follow these guidelines:
 
-# Run with coverage
-pytest --cov=code_weaver tests/
+- Use TypeScript for all new code
+- Follow React best practices
+- Use functional components with hooks
+- Maintain consistent naming conventions
+- Add proper TypeScript types
 
-# Run specific test file
-pytest tests/test_analyzers.py -v
-Code Style
-Follow PEP 8. Use the following tools:
+### Testing
 
-bash
-# Format code
-black code_weaver/
+```bash
+# Run tests (when implemented)
+npm run test
+```
 
-# Check style
-flake8 code_weaver/
+## 🤝 Contributing
 
-# Type checking
-mypy code_weaver/
-Adding a New Language
-Create analyzers/language_analyzer.py
+Contributions are welcome! Here's how you can help:
 
-Extend BaseAnalyzer
+### Ways to Contribute
 
-Implement language-specific parsing
+- **🐛 Bug Reports**: Found a bug? Open an issue
+- **✨ Feature Requests**: Have an idea? Create a feature request
+- **🔧 Code Contributions**: Fix bugs or add features
+- **📚 Documentation**: Improve docs or add examples
+- **🌍 Translations**: Help translate the interface
 
-Add tests in tests/
+### Development Workflow
 
-Update documentation
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Make your changes and commit: `git commit -m 'Add some feature'`
+4. Push to the branch: `git push origin feature/your-feature`
+5. Open a Pull Request
 
-Example:
+### Guidelines
 
-python
-from code_weaver.analyzers.base import BaseAnalyzer
+- Follow the existing code style
+- Add tests for new features
+- Update documentation as needed
+- Ensure all tests pass
+- Keep PRs focused on a single feature/fix
 
-class RubyAnalyzer(BaseAnalyzer):
-    def parse(self, code: str):
-        # Parse Ruby code
-        pass
-    
-    def get_functions(self, tree):
-        # Extract functions from Ruby AST
-        pass
-Git Workflow
-Fork and clone
+## 📄 License
 
-Create feature branch: git checkout -b feature/description
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-Make changes and commit
-
-Run tests: pytest
-
-Push and create Pull Request
-
-🐛 Troubleshooting
-Import Errors
-bash
-# Reinstall package
-pip install -e .
-
-# Check installation
-python -c "import code_weaver; print(code_weaver.__file__)"
-Parser Errors
-Ensure you're using the correct language identifier:
-
-python
-# Correct
-analyzer = CodeAnalyzer(language='python')
-
-# Check supported languages
-from code_weaver import SUPPORTED_LANGUAGES
-print(SUPPORTED_LANGUAGES)
-Performance Issues
-For large codebases, parse in batches:
-
-python
-from pathlib import Path
-import multiprocessing
-
-files = list(Path('src/').glob('**/*.py'))
-
-with multiprocessing.Pool() as pool:
-    results = pool.map(analyze_file, files)
-Getting Help
-Check Issues
-
-Review Documentation
-
-Ask questions in Discussions
-
-See docs/ folder for guides
-
-📄 License
-MIT License - see LICENSE file for details
-
-👤 Author
-Sarath - @GitHub
-
-🤝 Contributing
-Contributions welcome! Areas we need help:
-
- Support for more languages (Go, Rust, etc.)
-
- Improved visualization tools
-
- Performance optimizations
-
- Additional transformation rules
-
- Documentation improvements
-
- Test coverage
-
-See CONTRIBUTING.md for guidelines.
-
-🙏 Acknowledgments
-Students and learners using this project for education
-
-Open source community contributors
-
-[List any libraries/inspirations here]
-
-📮 Support
-📧 Issues & Discussions: GitHub Issues
-
-💬 Feedback: Discussions
+---
 
 <div align="center">
-Made with ❤️ for learning and development
+Made with ❤️ for developers who love learning new languages
 
-⬆ back to top
+🔒 **100% Offline** • ⚡ **Instant Conversion** • 🎯 **AST-Based Translation**
 
+[⬆ Back to top](#codepolyglot)
 </div>
